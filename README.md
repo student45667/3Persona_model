@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Three AI Personas — Design · Build · Validate
 
 > A structured three-session AI workflow for software projects.
@@ -221,3 +222,12 @@ Treating AI sessions like software components — with defined inputs, defined o
 The Architect cannot drift into implementation. The Coder cannot redefine the spec. The Reviewer cannot be lenient — it is comparing JSON to code, not judging style. Each persona is constrained to exactly what it is good at.
 
 This is the same principle that makes microservices work, that makes pure functions testable, that makes contracts between teams reliable. It applies equally well to AI workflows.
+=======
+Three AI Personas
+Design · Build · Validate
+A structured three-session AI workflow: 
+    One AI designs. 
+    One AI builds. 
+    One AI validates.
+Clean handoffs via structured JSON.
+>>>>>>> cde29e79161756c53afbbb851345043d909ad6ba
