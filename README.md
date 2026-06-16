@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # Three AI Personas — Design · Build · Validate
 
 > A structured three-session AI workflow for software projects.
@@ -230,4 +230,4 @@ A structured three-session AI workflow:
     One AI builds. 
     One AI validates.
 Clean handoffs via structured JSON.
->>>>>>> cde29e79161756c53afbbb851345043d909ad6ba
+
