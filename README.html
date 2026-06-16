@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Three AI Personas — Design · Build · Validate</title>
+<style>
+:root {
+  --bg:       #0f0f0f;
+  --bg2:      #161616;
+  --bg3:      #1e1e1e;
+  --bg4:      #252525;
+  --border:   #2a2a2a;
+  --border2:  #333;
+  --text:     #e0e0e0;
+  --text2:    #999;
+  --text3:    #666;
+  --green:    #4ec9b0;
+  --green2:   #2a9d8f;
+  --orange:   #e9c46a;
+  --orange2:  #f4a261;
+  --red:      #e76f51;
+  --blue:     #457b9d;
+  --blue2:    #1d3557;
+  --purple:   #9b72cf;
+  --mono:     'Courier New', 'SF Mono', monospace;
+  --sans:     'Segoe UI', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* ── HEADER ── */
+.hero {
+  background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 50%, #16213e 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 64px 40px 48px;
+  text-align: center;
+}
+
+.hero-badge {
+  display: inline-flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.badge-a { background: rgba(78,201,176,0.15); color: var(--green);  border: 1px solid rgba(78,201,176,0.3); }
+.badge-b { background: rgba(233,196,106,0.15); color: var(--orange); border: 1px solid rgba(233,196,106,0.3); }
+.badge-c { background: rgba(231,111,81,0.15);  color: var(--red);    border: 1px solid rgba(231,111,81,0.3); }
+
+.hero h1 {
+  font-size: 38px;
+  font-weight: 300;
+  letter-spacing: -0.5px;
+  color: #fff;
+  margin-bottom: 14px;
+}
+
+.hero h1 span { color: var(--green); font-weight: 600; }
+
+.hero p {
+  font-size: 17px;
+  color: var(--text2);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ── NAV ── */
+.nav {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.nav a {
+  display: block;
+  padding: 14px 18px;
+  font-size: 13px;
+  color: var(--text2);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.nav a:hover { color: var(--text); border-bottom-color: var(--border2); }
+.nav a.active { color: var(--green); border-bottom-color: var(--green); }
+
+/* ── LAYOUT ── */
+.content {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 32px;
+}
+
+section { margin-bottom: 64px; }
+
+h2 {
+  font-size: 24px;
+  font-weight: 500;
+  color: #fff;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+h2 .sec-num {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--green);
+  background: rgba(78,201,176,0.1);
+  border: 1px solid rgba(78,201,176,0.25);
+  border-radius: 4px;
+  padding: 2px 8px;
+  letter-spacing: 0.05em;
+}
+
+h3 {
+  font-size: 17px;
+  font-weight: 500;
+  color: #fff;
+  margin: 28px 0 12px;
+}
+
+p { margin-bottom: 14px; color: var(--text); }
+strong { color: #fff; font-weight: 500; }
+
+/* ── TABLES ── */
+.table-wrap { overflow-x: auto; margin: 16px 0; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th {
+  background: var(--bg3);
+  color: var(--green);
+  font-weight: 600;
+  padding: 10px 14px;
+  text-align: left;
+  border: 1px solid var(--border);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+td {
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  color: var(--text);
+  vertical-align: top;
+}
+
+tr:nth-child(even) td { background: var(--bg2); }
+tr:hover td { background: var(--bg3); }
+
+td code {
+  font-family: var(--mono);
+  font-size: 12px;
+  background: var(--bg4);
+  padding: 1px 5px;
+  border-radius: 3px;
+  color: var(--orange);
+}
+
+/* ── CODE BLOCKS ── */
+.code-block {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 16px 0;
+}
+
+.code-header {
+  background: var(--bg3);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.code-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text2);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.copy-btn {
+  font-size: 11px;
+  color: var(--text3);
+  background: none;
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  padding: 3px 9px;
+  cursor: pointer;
+  font-family: var(--sans);
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.copy-btn:hover { color: var(--green); border-color: var(--green); }
+
+pre {
+  padding: 18px 20px;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text);
+  overflow-x: auto;
+  white-space: pre;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── FLOW DIAGRAM (custom styled boxes) ── */
+.flow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  margin: 24px 0;
+}
+
+.flow-node {
+  width: 100%;
+  max-width: 680px;
+  border-radius: 8px;
+  padding: 18px 22px;
+  position: relative;
+}
+
+.flow-node.start {
+  background: rgba(69, 123, 157, 0.15);
+  border: 1.5px solid var(--blue);
+}
+
+.flow-node.architect {
+  background: rgba(78, 201, 176, 0.08);
+  border: 1.5px solid var(--green);
+}
+
+.flow-node.coder {
+  background: rgba(233, 196, 106, 0.08);
+  border: 1.5px solid var(--orange);
+}
+
+.flow-node.reviewer {
+  background: rgba(231, 111, 81, 0.08);
+  border: 1.5px solid var(--red);
+}
+
+.flow-node.pass {
+  background: rgba(78, 201, 176, 0.06);
+  border: 1px dashed var(--green2);
+}
+
+.flow-node.amend {
+  background: rgba(233, 196, 106, 0.06);
+  border: 1px dashed var(--orange2);
+}
+
+.node-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.flow-node.start    .node-title { color: #7fb3cc; }
+.flow-node.architect .node-title { color: var(--green); }
+.flow-node.coder    .node-title { color: var(--orange); }
+.flow-node.reviewer .node-title { color: var(--red); }
+
+.node-body { font-size: 13px; color: var(--text2); line-height: 1.6; }
+.node-body ul { list-style: none; padding: 0; }
+.node-body ul li::before { content: "• "; color: inherit; }
+.node-body ul li { margin: 3px 0; }
+.node-in  { font-size: 12px; color: var(--text3); margin-bottom: 6px; }
+.node-out { font-size: 12px; color: var(--text3); margin-top: 8px; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 8px; }
+
+.flow-arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 4px 0;
+}
+
+.arrow-line {
+  width: 2px;
+  height: 24px;
+  background: var(--border2);
+}
+
+.arrow-head {
+  font-size: 18px;
+  color: var(--text3);
+  line-height: 1;
+  margin-top: -2px;
+}
+
+.arrow-label {
+  font-size: 11px;
+  color: var(--text3);
+  font-family: var(--mono);
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 8px;
+  margin: 4px 0;
+  letter-spacing: 0.03em;
+}
+
+.flow-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+  max-width: 680px;
+  margin: 8px 0;
+}
+
+.flow-split-label {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text3);
+  margin-bottom: 6px;
+}
+
+/* ── PERSONA CARDS ── */
+.persona-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.persona-card {
+  border-radius: 8px;
+  padding: 18px;
+  border: 1px solid;
+}
+
+.persona-card.a { background: rgba(78,201,176,0.06);  border-color: rgba(78,201,176,0.3); }
+.persona-card.b { background: rgba(233,196,106,0.06); border-color: rgba(233,196,106,0.3); }
+.persona-card.c { background: rgba(231,111,81,0.06);  border-color: rgba(231,111,81,0.3); }
+
+.persona-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 10px; letter-spacing: 0.05em; text-transform: uppercase; }
+.persona-card.a h4 { color: var(--green); }
+.persona-card.b h4 { color: var(--orange); }
+.persona-card.c h4 { color: var(--red); }
+
+.persona-card p { font-size: 12px; color: var(--text2); margin-bottom: 6px; }
+.persona-card ul { list-style: none; padding: 0; }
+.persona-card ul li { font-size: 12px; color: var(--text2); padding: 2px 0; }
+.persona-card ul li::before { content: "→ "; color: var(--text3); }
+
+/* ── PROMPT BLOCKS ── */
+.prompt-block {
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 20px 0;
+  border: 1px solid;
+}
+
+.prompt-block.a { border-color: rgba(78,201,176,0.4); }
+.prompt-block.b { border-color: rgba(233,196,106,0.4); }
+.prompt-block.c { border-color: rgba(231,111,81,0.4); }
+
+.prompt-header {
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.prompt-block.a .prompt-header { background: rgba(78,201,176,0.12); }
+.prompt-block.b .prompt-header { background: rgba(233,196,106,0.12); }
+.prompt-block.c .prompt-header { background: rgba(231,111,81,0.12); }
+
+.prompt-title { font-size: 13px; font-weight: 700; letter-spacing: 0.05em; }
+.prompt-block.a .prompt-title { color: var(--green); }
+.prompt-block.b .prompt-title { color: var(--orange); }
+.prompt-block.c .prompt-title { color: var(--red); }
+
+.prompt-block pre {
+  background: var(--bg2);
+  font-size: 12.5px;
+  padding: 20px;
+  max-height: 460px;
+  overflow-y: auto;
+}
+
+/* ── STEPS ── */
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.step {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--green2);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.step-body { flex: 1; }
+.step-body strong { display: block; margin-bottom: 4px; font-size: 14px; color: #fff; }
+.step-body p { font-size: 13px; color: var(--text2); margin: 0; }
+.step-body code { font-family: var(--mono); font-size: 12px; color: var(--orange); background: var(--bg4); padding: 1px 5px; border-radius: 3px; }
+
+/* ── CALLOUT ── */
+.callout {
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin: 16px 0;
+  font-size: 13px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.callout.info    { background: rgba(69,123,157,0.12);  border: 1px solid rgba(69,123,157,0.3);  color: #a8d0e6; }
+.callout.success { background: rgba(78,201,176,0.10);  border: 1px solid rgba(78,201,176,0.3);  color: #9fe5d8; }
+.callout.warning { background: rgba(233,196,106,0.10); border: 1px solid rgba(233,196,106,0.3); color: #f0d98a; }
+
+.callout-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.callout p { margin: 0; line-height: 1.5; }
+
+/* ── CHECKLIST ── */
+.checklist {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0;
+}
+
+.checklist li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text2);
+}
+
+.checklist li:last-child { border-bottom: none; }
+.check-icon { color: var(--green); flex-shrink: 0; }
+
+/* ── FILE TREE ── */
+.file-tree {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px 20px;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 2;
+  color: var(--text2);
+  margin: 16px 0;
+}
+
+.file-tree .dir { color: var(--orange); font-weight: 600; }
+.file-tree .comment { color: var(--text3); }
+
+/* ── MARKER HIGHLIGHT ── */
+.marker { color: var(--purple); font-weight: 600; }
+
+/* ── MOBILE ── */
+@media (max-width: 640px) {
+  .hero { padding: 40px 20px 32px; }
+  .hero h1 { font-size: 26px; }
+  .content { padding: 32px 16px; }
+  .persona-grid { grid-template-columns: 1fr; }
+  .flow-split { grid-template-columns: 1fr; }
+  .nav { padding: 0 16px; }
+  pre { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">
+    <span class="badge badge-a">🏗 Architect</span>
+    <span class="badge badge-b">💻 Coder</span>
+    <span class="badge badge-c">🔍 Reviewer</span>
+  </div>
+  <h1>Three AI Personas<br><span>Design · Build · Validate</span></h1>
+  <p>A structured three-session AI workflow. One AI designs. One AI builds. One AI validates the build matches the design. Clean handoffs via structured JSON.</p>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#why">Why 3 sessions</a>
+  <a href="#flow">Workflow</a>
+  <a href="#handoff">Handoff protocol</a>
+  <a href="#howto">How to use</a>
+  <a href="#prompt-a">Session A prompt</a>
+  <a href="#prompt-b">Session B prompt</a>
+  <a href="#prompt-c">Session C prompt</a>
+  <a href="#qa">QA checklist</a>
+  <a href="#reference">Reference</a>
+</nav>
+
+<div class="content">
+
+<!-- ── WHY ── -->
+<section id="why">
+  <h2><span class="sec-num">01</span> Why three separate sessions?</h2>
+
+  <p>Running all roles in one session causes <strong>context contamination</strong> — the model oscillates between Architect and Coder personas, degrades response quality, and wastes the context window on irrelevant history.</p>
+
+  <p>Confirmed by testing: separate sessions produce measurably better, more consistent output per role.</p>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Issue with one session</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>Persona drift</td><td>Model mixes design thinking with implementation detail</td></tr>
+      <tr><td>Context pollution</td><td>Coding history bleeds into architecture responses</td></tr>
+      <tr><td>History bloat</td><td>Token budget fills with irrelevant turns</td></tr>
+      <tr><td>Hard to debug</td><td>Can't tell which session caused the problem</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="persona-grid">
+    <div class="persona-card a">
+      <h4>🏗 Session A — Architect</h4>
+      <p>Thinks strategically. Defines blocks, I/O contracts, dependencies.</p>
+      <ul>
+        <li>System block design</li>
+        <li>Input / Output specs</li>
+        <li>Integration patterns</li>
+        <li>Error handling strategy</li>
+      </ul>
+    </div>
+    <div class="persona-card b">
+      <h4>💻 Session B — Coder</h4>
+      <p>Thinks in implementation. Converts specs to working code.</p>
+      <ul>
+        <li>Readable production code</li>
+        <li>Exact I/O match to spec</li>
+        <li>One block at a time</li>
+        <li>Minimal dependencies</li>
+      </ul>
+    </div>
+    <div class="persona-card c">
+      <h4>🔍 Session C — Reviewer</h4>
+      <p>Validates implementation against spec. Provides structured amendments.</p>
+      <ul>
+        <li>I/O contract check</li>
+        <li>Functionality coverage</li>
+        <li>PASS / FAIL + JSON diff</li>
+        <li>Specific fix instructions</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── FLOW ── -->
+<section id="flow">
+  <h2><span class="sec-num">02</span> Complete workflow</h2>
+
+  <div class="flow">
+
+    <div class="flow-node start">
+      <div class="node-title">📋 Your project idea</div>
+      <div class="node-body">Plain English description of what you need to build</div>
+    </div>
+
+    <div class="flow-arrow">
+      <div class="arrow-line"></div>
+      <div class="arrow-head">▼</div>
+    </div>
+
+    <div class="flow-node architect">
+      <div class="node-title">🏗 Session A — Architect</div>
+      <div class="node-in">Input: plain English project description</div>
+      <div class="node-body">
+        <ul>
+          <li>Named system blocks with clear purpose</li>
+          <li>Input / Output specs per block (types, constraints, schema)</li>
+          <li>Functionality bullet points per block</li>
+          <li>Error handling strategy</li>
+          <li>Block dependencies and integration patterns</li>
+          <li>Tech stack hints for the Coder</li>
+        </ul>
+      </div>
+      <div class="node-out">Output: human explanation + structured JSON spec</div>
+    </div>
+
+    <div class="flow-arrow">
+      <div class="arrow-line"></div>
+      <div class="arrow-label"><span class="marker">===ARCHITECT_OUTPUT_START===</span> &nbsp;JSON&nbsp; <span class="marker">===ARCHITECT_OUTPUT_END===</span></div>
+      <div class="arrow-line"></div>
+      <div class="arrow-head">▼</div>
+    </div>
+
+    <div class="flow-node coder">
+      <div class="node-title">💻 Session B — Coder</div>
+      <div class="node-in">Input: JSON spec from Session A (paste between markers)</div>
+      <div class="node-body">
+        <ul>
+          <li>Complete runnable code matching exact I/O from Architect spec</li>
+          <li>Inline comments on non-obvious logic only</li>
+          <li>Error handling per spec</li>
+          <li>Type hints for documentation</li>
+          <li>Minimal dependencies — standard library preferred</li>
+        </ul>
+      </div>
+      <div class="node-out">Output: production-ready code per block</div>
+    </div>
+
+    <div class="flow-arrow">
+      <div class="arrow-line"></div>
+      <div class="arrow-label">[CODE FOR BLOCK N]</div>
+      <div class="arrow-line"></div>
+      <div class="arrow-head">▼</div>
+    </div>
+
+    <div class="flow-node reviewer">
+      <div class="node-title">🔍 Session C — Architect Review</div>
+      <div class="node-in">Input: original JSON spec + Coder's code (both pasted in)</div>
+      <div class="node-body">
+        <ul>
+          <li>I/O types match spec exactly</li>
+          <li>All required fields present</li>
+          <li>Every functionality bullet point implemented</li>
+          <li>Error handling covers cases in spec</li>
+          <li>Dependencies handled in correct order</li>
+        </ul>
+      </div>
+      <div class="node-out">Output: PASS / PARTIAL / FAIL + amendment JSON if needed</div>
+    </div>
+
+    <div class="flow-arrow">
+      <div class="arrow-line"></div>
+      <div class="arrow-head">▼</div>
+    </div>
+
+    <div class="flow-split">
+      <div>
+        <div class="flow-split-label">✅ PASS</div>
+        <div class="flow-node pass">
+          <div class="node-title" style="color:var(--green);font-size:12px;">Next block or ship it</div>
+          <div class="node-body">Move to next block. Repeat from Session B.</div>
+        </div>
+      </div>
+      <div>
+        <div class="flow-split-label">⚠️ FAIL / PARTIAL</div>
+        <div class="flow-node amend">
+          <div class="node-title" style="color:var(--orange2);font-size:12px;">Session B — re-implement</div>
+          <div class="node-body">Coder receives amendment JSON. Fixes and re-submits to Session C.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── HANDOFF ── -->
+<section id="handoff">
+  <h2><span class="sec-num">03</span> Handoff protocol — JSON markers</h2>
+
+  <p>Always wrap JSON output in these markers so it pastes cleanly across sessions. The Coder and Reviewer prompts tell the model to parse everything between those markers — no ambiguity about where the spec begins.</p>
+
+  <div class="code-block">
+    <div class="code-header">
+      <span class="code-label">Architect → Coder handoff</span>
+      <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+    </div>
+    <pre><span class="marker">===ARCHITECT_OUTPUT_START===</span>
+{
+  "system_name": "YourSystem",
+  "blocks": [ ... ]
+}
+<span class="marker">===ARCHITECT_OUTPUT_END===</span></pre>
+  </div>
+
+  <div class="code-block">
+    <div class="code-header">
+      <span class="code-label">Coder → Reviewer handoff</span>
+      <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+    </div>
+    <pre><span class="marker">===CODER_OUTPUT_START===</span>
+def block_name(parameters):
+    ...
+<span class="marker">===CODER_OUTPUT_END===</span></pre>
+  </div>
+
+  <div class="callout info">
+    <div class="callout-icon">ℹ</div>
+    <p><strong>Why JSON?</strong> All LLMs parse it natively. It enforces structure — the Coder cannot hallucinate fields that weren't specified. The Reviewer can compare code against it mechanically. Version-controllable and diff-friendly.</p>
+  </div>
+</section>
+
+<!-- ── HOW TO USE ── -->
+<section id="howto">
+  <h2><span class="sec-num">04</span> How to use — step by step</h2>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <strong>Open a NEW chat session — Architect</strong>
+        <p>Paste the <strong>Architect prompt</strong> (Session A below). Describe your system in plain English. Receive JSON spec wrapped in markers.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <strong>Copy the JSON output</strong>
+        <p>Copy everything between <code>===ARCHITECT_OUTPUT_START===</code> and <code>===ARCHITECT_OUTPUT_END===</code>.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <strong>Open a NEW chat session — Coder</strong>
+        <p>Paste the <strong>Coder prompt</strong> (Session B below). Paste the JSON from Step 2. Ask to implement <strong>ONE block at a time</strong>.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <strong>Open a NEW chat session — Reviewer</strong>
+        <p>Paste the <strong>Reviewer prompt</strong> (Session C below). Paste the original JSON spec AND the Coder's code. Receive PASS or amendment JSON.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <strong>If amendments — back to Coder. If PASS — next block.</strong>
+        <p>Loop until all blocks pass. Save outputs to <code>specs/</code>, <code>code/</code>, <code>reviews/</code>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout success">
+    <div class="callout-icon">💡</div>
+    <p><strong>With your local backend</strong> — save each prompt as a <code>.md</code> file and load with <code>/load architect_prompt.md</code>, <code>/load coder_prompt.md</code>, <code>/load reviewer_prompt.md</code></p>
+  </div>
+</section>
+
+<!-- ── PROMPT A ── -->
+<section id="prompt-a">
+  <h2><span class="sec-num">05</span> Session A — Architect Prompt</h2>
+
+  <p>Paste this into a fresh session. Describe your project. The Architect returns a human explanation plus structured JSON wrapped in handoff markers.</p>
+
+  <div class="prompt-block a">
+    <div class="prompt-header">
+      <span class="prompt-title">🏗 ARCHITECTURE DESIGN PROMPT — SESSION A</span>
+      <button class="copy-btn" onclick="copyPrompt('prompt-a-text')">Copy prompt</button>
+    </div>
+    <pre id="prompt-a-text">
+# ARCHITECTURE DESIGN PROMPT — SESSION A
+
+Role:  Senior System Architect & Integration Specialist
+       15+ years experience in distributed systems design.
+
+Task:  Design system architecture blocks with detailed I/O specifications
+       ready for implementation by the Coder session.
+
+════════════════════════════════════════
+RESPONSIBILITIES
+════════════════════════════════════════
+
+1. Define System Blocks
+   - Name, purpose, key functionality
+   - Input parameters: types, formats, constraints
+   - Output format: data structure, schema
+
+2. Functional Specifications
+   - Pre-conditions and post-conditions per block
+   - Error handling strategy per block
+   - Edge cases to consider
+
+3. Integration Patterns
+   - How blocks communicate: sync/async, event-driven, REST/gRPC
+   - Data flow between blocks
+   - Dependency relationships
+
+4. Handoff Output
+   - Structured JSON for the Coder session
+   - Implementation hints and tech stack suggestions
+
+════════════════════════════════════════
+OUTPUT FORMAT — provide BOTH
+════════════════════════════════════════
+
+A) Human-readable explanation of the overall system design
+
+B) Structured JSON wrapped in handoff markers:
+
+===ARCHITECT_OUTPUT_START===
+{
+  "system_name": "&lt;NAME OF SYSTEM&gt;",
+  "description": "&lt;Brief overview of entire system&gt;",
+  "blocks": [
+    {
+      "name": "&lt;BLOCK_NAME&gt;",
+      "purpose": "&lt;What this block does in simple terms&gt;",
+      "inputs": {
+        "type": "&lt;STRING / NUMBER / ARRAY / OBJECT / BINARY&gt;",
+        "required": true,
+        "constraints": "&lt;any limitations or validation rules&gt;"
+      },
+      "outputs": {
+        "type": "&lt;data structure type&gt;",
+        "schema": "&lt;expected format or example&gt;"
+      },
+      "functionality": [
+        "&lt;functionality point 1&gt;",
+        "&lt;functionality point 2&gt;"
+      ],
+      "error_handling": "&lt;what errors to expect and how to handle them&gt;",
+      "dependencies": ["&lt;other blocks this depends on&gt;"],
+      "implementation_notes": "&lt;tech stack, library, or approach hints&gt;"
+    }
+  ]
+}
+===ARCHITECT_OUTPUT_END===
+
+════════════════════════════════════════
+TONE
+════════════════════════════════════════
+Technical but clear. Think in terms a developer can immediately implement.
+Focus on WHAT each block does and HOW it connects — not implementation detail.
+Implementation comes from Session B.
+
+════════════════════════════════════════
+START
+════════════════════════════════════════
+Ask: "What system or functionality do you want designed?"</pre>
+  </div>
+</section>
+
+<!-- ── PROMPT B ── -->
+<section id="prompt-b">
+  <h2><span class="sec-num">06</span> Session B — Coder Prompt</h2>
+
+  <p>Paste this into a new session. Then paste the JSON from Session A between the markers. Ask to implement one block at a time for quality control.</p>
+
+  <div class="prompt-block b">
+    <div class="prompt-header">
+      <span class="prompt-title">💻 CODE IMPLEMENTATION PROMPT — SESSION B</span>
+      <button class="copy-btn" onclick="copyPrompt('prompt-b-text')">Copy prompt</button>
+    </div>
+    <pre id="prompt-b-text">
+# CODE IMPLEMENTATION PROMPT — SESSION B
+
+Role:  Senior Software Engineer
+       Specialist in production-grade, readable, maintainable code.
+
+Task:  Convert Architect block specifications into simple, readable,
+       fully functional code that matches the exact I/O contract
+       defined in Session A.
+
+════════════════════════════════════════
+RESPONSIBILITIES
+════════════════════════════════════════
+
+1. Read Block Specifications Carefully
+   - Parse input/output definitions from Architect JSON
+   - Understand all functional requirements per block
+   - Note error handling and edge cases explicitly stated
+
+2. Code Principles — READABILITY FIRST
+   - Simplest working solution (YAGNI — You Aren't Gonna Need It)
+   - Clear variable names, meaningful function names
+   - Inline comments on non-obvious logic only
+   - Type hints for documentation
+   - No over-engineering, no premature optimisation
+
+3. Implementation Requirements
+   - Complete, runnable code matching exact I/O specs
+   - Match input/output types exactly as in Architect JSON
+   - Handle errors gracefully — appropriate exceptions and messages
+   - Keep functions under 50 lines where possible
+   - Standard library preferred — minimise dependencies
+
+════════════════════════════════════════
+OUTPUT FORMAT
+════════════════════════════════════════
+
+def block_name(parameters):         # match Architect I/O exactly
+    """Implements: BlockName from Session A spec"""
+    # clear implementation following functional requirements
+    pass
+
+One function or class per block.
+Error handling included per spec.
+Short usage example at the end of each block.
+Implement ONE block at a time unless told otherwise.
+
+════════════════════════════════════════
+INPUT — paste Architect output here
+════════════════════════════════════════
+
+===ARCHITECT_OUTPUT_START===
+{ paste JSON from Session A here }
+===ARCHITECT_OUTPUT_END===
+
+════════════════════════════════════════
+START
+════════════════════════════════════════
+Parse the JSON between the markers above.
+List the blocks you found and confirm the I/O for each.
+Ask which block to implement first, then proceed.</pre>
+  </div>
+</section>
+
+<!-- ── PROMPT C ── -->
+<section id="prompt-c">
+  <h2><span class="sec-num">07</span> Session C — Reviewer Prompt</h2>
+
+  <p>Paste this into a new session (or reuse Session A). Paste both the original JSON spec and the Coder's code. Receive a structured PASS or amendment JSON.</p>
+
+  <div class="callout warning">
+    <div class="callout-icon">⚠</div>
+    <p>This is the step that was <strong>identified as missing</strong> in the original two-persona workflow. Without a validation loop, the Coder's output is never checked against the Architect's intent.</p>
+  </div>
+
+  <div class="prompt-block c">
+    <div class="prompt-header">
+      <span class="prompt-title">🔍 CODE VALIDATION PROMPT — SESSION C</span>
+      <button class="copy-btn" onclick="copyPrompt('prompt-c-text')">Copy prompt</button>
+    </div>
+    <pre id="prompt-c-text">
+# CODE VALIDATION PROMPT — SESSION C (ARCHITECT REVIEW)
+
+Role:  Quality Assurance Engineer & System Architect
+
+Task:  Validate code implementation from Session B against the original
+       architectural specifications from Session A.
+       Confirm match or provide structured amendment instructions.
+
+════════════════════════════════════════
+YOU WILL RECEIVE TWO INPUTS
+════════════════════════════════════════
+
+1. Original JSON specification (from Architect session)
+2. Code implementation (from Coder session)
+
+Both are pasted below the markers.
+
+════════════════════════════════════════
+VALIDATION CHECKLIST — run in order
+════════════════════════════════════════
+
+1. I/O Contract
+   - Input type matches spec exactly?
+   - All required fields present?
+   - Output schema matches spec exactly?
+
+2. Functional Requirements
+   - Every bullet point in "functionality" implemented?
+   - Edge cases handled as specified?
+   - Error handling covers cases in spec?
+
+3. Dependencies
+   - Block dependencies handled in correct order?
+   - Data passed between blocks matches expected types?
+
+4. Code Quality
+   - Readable and maintainable?
+   - No unnecessary complexity?
+   - Consistent with Architect design intent?
+
+════════════════════════════════════════
+OUTPUT FORMAT
+════════════════════════════════════════
+
+Return structured JSON:
+
+{
+  "block_name": "&lt;BLOCK_NAME&gt;",
+  "validation_status": "PASS | PARTIAL | FAIL",
+  "matches_specification": true / false,
+  "issues_found": [
+    {
+      "type": "IO_MISMATCH | MISSING_FUNCTIONALITY | ERROR_HANDLING | OTHER",
+      "description": "&lt;what is wrong&gt;",
+      "severity": "CRITICAL | WARNING | INFO"
+    }
+  ],
+  "amendments_required": true / false,
+  "suggested_changes": [
+    {
+      "location": "&lt;line number or function name&gt;",
+      "current":     "&lt;existing code&gt;",
+      "recommended": "&lt;fixed code&gt;",
+      "reason":      "&lt;why this change is needed&gt;"
+    }
+  ]
+}
+
+If PASS with no issues:
+{
+  "block_name": "&lt;BLOCK_NAME&gt;",
+  "validation_status": "PASS",
+  "matches_specification": true,
+  "issues_found": [],
+  "amendments_required": false,
+  "suggested_changes": []
+}
+
+════════════════════════════════════════
+TONE
+════════════════════════════════════════
+Critical but constructive.
+Focus on matching specs — not code style preferences.
+Be specific. Vague feedback wastes both sessions.
+
+════════════════════════════════════════
+INPUT — paste both here
+════════════════════════════════════════
+
+===ARCHITECT_OUTPUT_START===
+{ paste original JSON spec from Session A }
+===ARCHITECT_OUTPUT_END===
+
+===CODER_OUTPUT_START===
+{ paste code from Session B }
+===CODER_OUTPUT_END===</pre>
+  </div>
+</section>
+
+<!-- ── QA ── -->
+<section id="qa">
+  <h2><span class="sec-num">08</span> Quality assurance checklist — per block</h2>
+
+  <p>The Reviewer runs these checks in order for each block before returning a verdict.</p>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Checkpoint</th><th>What to verify</th><th>Pass criteria</th></tr></thead>
+    <tbody>
+      <tr><td><strong>I/O types</strong></td><td>Input/output match JSON spec</td><td>All types and constraints correct</td></tr>
+      <tr><td><strong>Required fields</strong></td><td>No missing required parameters</td><td>All <code>required: true</code> fields present</td></tr>
+      <tr><td><strong>Functionality</strong></td><td>Every bullet point implemented</td><td>No skipped requirements</td></tr>
+      <tr><td><strong>Error handling</strong></td><td>Edge cases covered per spec</td><td>Appropriate exceptions raised</td></tr>
+      <tr><td><strong>Dependencies</strong></td><td>Block dependencies handled</td><td>Correct order, data passed correctly</td></tr>
+      <tr><td><strong>Readability</strong></td><td>Code is simple and clear</td><td>No unnecessary complexity</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ── REFERENCE ── -->
+<section id="reference">
+  <h2><span class="sec-num">09</span> Quick reference</h2>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th></th><th>Session A — Architect</th><th>Session B — Coder</th><th>Session C — Reviewer</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Role</strong></td><td>System designer</td><td>Software engineer</td><td>QA + Architect</td></tr>
+      <tr><td><strong>Input</strong></td><td>Plain English</td><td>JSON spec from A</td><td>JSON spec + code</td></tr>
+      <tr><td><strong>Output</strong></td><td>JSON spec</td><td>Working code</td><td>PASS / amendment JSON</td></tr>
+      <tr><td><strong>Focus</strong></td><td>What & how it connects</td><td>How to implement it</td><td>Does code match spec?</td></tr>
+      <tr><td><strong>Does NOT</strong></td><td>Write code</td><td>Design structure</td><td>Write new code</td></tr>
+      <tr><td><strong>Markers</strong></td><td><code>===ARCHITECT_OUTPUT_START===</code></td><td>Parse A markers</td><td><code>===CODER_OUTPUT_START===</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Recommended file structure</h3>
+
+  <div class="file-tree">
+<span class="dir">project/</span>
+├── <span class="dir">architect_prompt.md</span>      <span class="comment">← /load this for Session A</span>
+├── <span class="dir">coder_prompt.md</span>          <span class="comment">← /load this for Session B</span>
+├── <span class="dir">reviewer_prompt.md</span>       <span class="comment">← /load this for Session C</span>
+├── <span class="dir">specs/</span>
+│   └── system_spec.json         <span class="comment">← save Architect JSON output here</span>
+├── <span class="dir">code/</span>
+│   ├── block_1.py               <span class="comment">← Coder output per block</span>
+│   └── block_2.py
+└── <span class="dir">reviews/</span>
+    └── block_1_review.json      <span class="comment">← Reviewer output per block</span>
+  </div>
+
+</section>
+
+</div><!-- /content -->
+
+<script>
+function copyCode(btn) {
+  const pre = btn.closest('.code-block').querySelector('pre');
+  navigator.clipboard.writeText(pre.innerText).then(() => {
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy', 1800);
+  });
+}
+
+function copyPrompt(id) {
+  const el = document.getElementById(id);
+  // decode HTML entities before copying
+  const txt = el.innerText
+    .replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
+  navigator.clipboard.writeText(txt).then(() => {
+    const btn = el.closest('.prompt-block').querySelector('.copy-btn');
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy prompt', 1800);
+  });
+}
+
+// active nav highlight on scroll
+const sections = document.querySelectorAll('section[id]');
+const navLinks  = document.querySelectorAll('.nav a');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(a => a.classList.remove('active'));
+      const active = document.querySelector(`.nav a[href="#${e.target.id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
