@@ -3,6 +3,9 @@
 
 🌐 **[View interactive version](https://htmlpreview.github.io/?https://github.com/student45667/3Persona_model/blob/main/ai_three_personas.html)**
 
+copy this link to display interactive html in other platforms:
+https://htmlpreview.github.io/?https://github.com/student45667/3Persona_model/blob/main/ai_three_personas.html
+
 > A structured three-session AI workflow for software projects.
 > One AI designs. One AI builds. One AI validates the build matches the design.
 
